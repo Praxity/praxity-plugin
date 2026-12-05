@@ -33,8 +33,8 @@ Draft. Blocking reasons: <each specific unresolved source, expert, bank or revie
 
 ## Lessons
 ### 1. <Lesson title> (<minutes> min)
-| Activity | Behaviour | Barrier | Pattern | Learner does | Information needed | Minutes | Scored |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| Activity | Behaviour | Barrier | Pattern | Moment | Learner does | Information needed | Minutes | Scored |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## Items
 | Item | Decision it tests | Misconceptions behind wrong options | From |
