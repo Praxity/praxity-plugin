@@ -10,7 +10,7 @@ test('trial downloads Rubato and reaches its installer in the extracted archive'
   const payload = join(root, 'download'), archive = join(root, 'rubato.tar.gz');
   mkdirSync(join(payload, 'rubato-main'), { recursive: true });
   writeFileSync(join(payload, 'rubato-main/install.sh'), 'echo "Trial installer reached"; exit 1\n');
-  const packed = shell(`tar -czf ${quote(posix(archive))} -C ${quote(posix(payload))} rubato-main`);
+  const packed = shell(`tar -czf ${quote(posix(archive))} -C ${quote(posix(payload))} rubato-main`, { env: { ...process.env, COPYFILE_DISABLE: '1' } });
   assert.equal(packed.status, 0, packed.stderr);
   const result = shell(`
     export HOME=${quote(posix(home))}

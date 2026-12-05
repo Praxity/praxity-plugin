@@ -10,7 +10,7 @@ import { readManifest, validateReleaseManifest } from '../src/manifest.mjs';
 const repository = 'Praxity/rubato';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const requireValue = (ok, message) => { if (!ok) throw new Error(message); };
-const tar = args => execFileSync('tar', args, { maxBuffer: 512 * 1024 * 1024 });
+const tar = args => execFileSync('tar', args, { env: { ...process.env, COPYFILE_DISABLE: '1' }, maxBuffer: 512 * 1024 * 1024 });
 const newer = (version, previous) => {
   const next = version.split('.').map(BigInt), old = previous.split('.').map(BigInt);
   return next.some((n, i) => n > old[i] && next.slice(0, i).every((v, j) => v === old[j]));

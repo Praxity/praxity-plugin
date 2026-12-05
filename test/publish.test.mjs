@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { installation, shell, posix, quote } from './installer-fixture.mjs';
 import { fixture, realPack, repository } from './helpers.mjs';
 import { githubRelease, publishStudioPack } from '../scripts/publish-studio-pack.mjs';
+import { archiveInventory } from '../src/archive-inventory.mjs';
 import { validateReleaseManifest } from '../src/manifest.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -40,7 +41,7 @@ function candidate(t, mutate = () => {}, mutateInventory = () => {}, mutateStage
     }
     const name = `praxity-cli-0.3.0-macos-${arch}.tar.gz`;
     mutateStage(payload);
-    execFileSync('tar', ['-czf', join(archives, name), '-C', staging, 'studio-cli']);
+    execFileSync('tar', ['-czf', join(archives, name), '-C', staging, 'studio-cli'], { env: { ...process.env, COPYFILE_DISABLE: '1' } });
     writeFileSync(join(archives, `${name}.sha256`), `${hash(readFileSync(join(archives, name)))} *${name}\n`);
   }
   const calls = [];
@@ -119,6 +120,24 @@ for (const kind of ['malformed', 'nonzero']) test(`bootstrap ${kind} tar failure
   assert.deepEqual(f.calls, [['check', 'v0.1.3']]);
   assert.equal(existsSync(join(f.options.outputDir, 'rubato-0.1.3.tar.gz')), false);
   assertCleaned();
+});
+
+test('bootstrap archive creation disables AppleDouble metadata and omits ._* members', async t => {
+  const f = candidate(t);
+  const execute = execFileSync;
+  const createEnvs = [];
+  t.mock.method(childProcess, 'execFileSync', (command, args, options) => {
+    if (command === 'tar' && args[0] === '-czf') createEnvs.push(options?.env?.COPYFILE_DISABLE);
+    return execute(command, args, options);
+  });
+  syncBuiltinESMExports();
+  t.after(() => { t.mock.restoreAll(); syncBuiltinESMExports(); });
+  await publishStudioPack(f.options, f.release);
+  assert.deepEqual(createEnvs, ['1']);
+  const bootstrap = join(f.options.outputDir, 'rubato-0.1.3.tar.gz');
+  const members = archiveInventory(bootstrap, 1, { allowHardlinks: false });
+  assert.ok(members.some(member => member.name === 'install.sh'));
+  assert.deepEqual(members.filter(member => member.name.split('/').some(part => part.startsWith('._'))), []);
 });
 
 test('dry-run creates a schema-valid pack with exact hashes and tested SHA, without publishing', async t => {
