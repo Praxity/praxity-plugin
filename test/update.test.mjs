@@ -17,7 +17,7 @@ const releaseBase = 'https://github.com/Praxity/rubato/releases/download/v0.2.0/
 const studioSha = 'abcdef0123456789abcdef0123456789abcdef01';
 const passed = result => assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
 function releaseArchive(root, file, member) {
-  passed(shell(`tar -czf ${quote(posix(file))} -C ${quote(posix(root))} ${quote(member)}`));
+  passed(shell(`tar -czf ${quote(posix(file))} -C ${quote(posix(root))} ${quote(member)}`, { env: { ...process.env, COPYFILE_DISABLE: '1' } }));
   return readFileSync(file);
 }
 

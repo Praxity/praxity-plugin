@@ -13,7 +13,7 @@ export function shell(command, options = {}) {
   return spawnSync(bash, ['-c', command], { encoding: 'utf8', timeout: 60_000, maxBuffer: 2 * 1024 * 1024, ...options });
 }
 export function archive(directory, output) {
-  const result = shell(`tar -czf ${quote(posix(output))} -C ${quote(posix(directory))} .`);
+  const result = shell(`tar -czf ${quote(posix(output))} -C ${quote(posix(directory))} .`, { env: { ...process.env, COPYFILE_DISABLE: '1' } });
   assert.equal(result.status, 0, result.stderr);
   return { status: 'published', url: pathToFileURL(output).href,
     sha256: createHash('sha256').update(readFileSync(output)).digest('hex'), format: 'tar.gz', stripComponents: 0 };
