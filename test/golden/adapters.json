@@ -1,9 +1,9 @@
 {
   "claude": {
     ".claude/skills/assessment-writing/SKILL.md": "8f657840dd8b8d99bbf704d65dee81dc179957c2f6334f12579f00294bead619",
-    ".claude/skills/composer/outline-template.md": "afea4a0ce1f8a924fb9fc57e8f7dc00ec4a513acdc4cb0acad02a94ca945da7e",
+    ".claude/skills/composer/outline-template.md": "62b46c408f85de9f441954b0c55978674a382a0b9991fa9ea3a0e63c9da7b3ed",
     ".claude/skills/composer/patterns.md": "f4d8e926d9ede4d3c0df7629a65e93d92ad61e94f2f1b3ce55587bd1e05b27e8",
-    ".claude/skills/composer/SKILL.md": "145cbd81420ff66b0c29ee85b0a899178341bf74e512f460d88e5439c39182db",
+    ".claude/skills/composer/SKILL.md": "6107f39632430ed774585e14a9fa091bb0216ed3a1bb71559062f3fc4b664ad1",
     ".claude/skills/install-praxity/SKILL.md": "3cda306aa0c8f6d1c88dbf20c12263eee0f68d66bce0e2f08c824fc79299a8aa",
     ".claude/skills/studio-editor/references/annotation-examples.md": "f2fb3bdcea363192e69a29baf901d7865098575d7b8ec2acbe5d00adbc1982ef",
     ".claude/skills/studio-editor/references/review-cli.md": "bcf6aaeb70227b0b38ef6b750edcfaa718f8b5d22ee33b6c789ce2e4dc9487ca",
@@ -13,9 +13,9 @@
   },
   "codex": {
     ".agents/skills/assessment-writing/SKILL.md": "8f657840dd8b8d99bbf704d65dee81dc179957c2f6334f12579f00294bead619",
-    ".agents/skills/composer/outline-template.md": "afea4a0ce1f8a924fb9fc57e8f7dc00ec4a513acdc4cb0acad02a94ca945da7e",
+    ".agents/skills/composer/outline-template.md": "62b46c408f85de9f441954b0c55978674a382a0b9991fa9ea3a0e63c9da7b3ed",
     ".agents/skills/composer/patterns.md": "f4d8e926d9ede4d3c0df7629a65e93d92ad61e94f2f1b3ce55587bd1e05b27e8",
-    ".agents/skills/composer/SKILL.md": "145cbd81420ff66b0c29ee85b0a899178341bf74e512f460d88e5439c39182db",
+    ".agents/skills/composer/SKILL.md": "6107f39632430ed774585e14a9fa091bb0216ed3a1bb71559062f3fc4b664ad1",
     ".agents/skills/install-praxity/SKILL.md": "3cda306aa0c8f6d1c88dbf20c12263eee0f68d66bce0e2f08c824fc79299a8aa",
     ".agents/skills/studio-editor/references/annotation-examples.md": "f2fb3bdcea363192e69a29baf901d7865098575d7b8ec2acbe5d00adbc1982ef",
     ".agents/skills/studio-editor/references/review-cli.md": "bcf6aaeb70227b0b38ef6b750edcfaa718f8b5d22ee33b6c789ce2e4dc9487ca",
