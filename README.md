@@ -320,8 +320,9 @@ generated host skills and other `~/.praxity` data.
 
 Rubato owns `skills/install-praxity`, `skills/studio-editor`,
 [`skills/composer`](skills/composer/SKILL.md) and
-[`skills/assessment-writing`](skills/assessment-writing/SKILL.md). Composer turns
-briefs into course outlines and coordinates writing and review. The assessment
+[`skills/assessment-writing`](skills/assessment-writing/SKILL.md). Composer decides
+whether a brief needs a fix to the work, a job aid, one practice activity or a
+course, then outlines it and coordinates writing and review. The assessment
 skill teaches misconception-based distractors, case-specific feedback and independent probes. Each tool
 owns the skill and references shipped in its archive. The generator collects
 installed tools' skill folders without rewriting them.

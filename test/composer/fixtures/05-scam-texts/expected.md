@@ -23,6 +23,7 @@ Doesn't fit: `write-distractors`, `check-first`, `self-check`, `final-check` (no
 
 ```json
 {
+  "forms": ["course"],
   "required": [["dont-know"], ["retrieval-sheet"], ["hotspot", "scenario", "knowledge-check"]],
   "allowed": ["action-plan", "checklist", "worked-example", "dialogue-branching", "flashcards"],
   "forbidden": ["write-distractors", "check-first", "test-out", "self-check", "final-check"],

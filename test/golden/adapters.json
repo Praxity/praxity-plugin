@@ -1,9 +1,9 @@
 {
   "claude": {
     ".claude/skills/assessment-writing/SKILL.md": "8f657840dd8b8d99bbf704d65dee81dc179957c2f6334f12579f00294bead619",
-    ".claude/skills/composer/outline-template.md": "62b46c408f85de9f441954b0c55978674a382a0b9991fa9ea3a0e63c9da7b3ed",
-    ".claude/skills/composer/patterns.md": "f4d8e926d9ede4d3c0df7629a65e93d92ad61e94f2f1b3ce55587bd1e05b27e8",
-    ".claude/skills/composer/SKILL.md": "6107f39632430ed774585e14a9fa091bb0216ed3a1bb71559062f3fc4b664ad1",
+    ".claude/skills/composer/outline-template.md": "7225e8a8ab7fdb554def792d740d1c807d160906dfa329a9d7cd87861887800d",
+    ".claude/skills/composer/patterns.md": "fa7cb19e6ea97fce5237d8447295e6ff55cde3b58c1c4fa79ebeb4a8ea106ed7",
+    ".claude/skills/composer/SKILL.md": "87b296b6753777259f595595656eb8bb02a89a0d2b5120c3f6381c52ce9b28b8",
     ".claude/skills/install-praxity/SKILL.md": "3cda306aa0c8f6d1c88dbf20c12263eee0f68d66bce0e2f08c824fc79299a8aa",
     ".claude/skills/studio-editor/references/annotation-examples.md": "f2fb3bdcea363192e69a29baf901d7865098575d7b8ec2acbe5d00adbc1982ef",
     ".claude/skills/studio-editor/references/review-cli.md": "bcf6aaeb70227b0b38ef6b750edcfaa718f8b5d22ee33b6c789ce2e4dc9487ca",
@@ -13,9 +13,9 @@
   },
   "codex": {
     ".agents/skills/assessment-writing/SKILL.md": "8f657840dd8b8d99bbf704d65dee81dc179957c2f6334f12579f00294bead619",
-    ".agents/skills/composer/outline-template.md": "62b46c408f85de9f441954b0c55978674a382a0b9991fa9ea3a0e63c9da7b3ed",
-    ".agents/skills/composer/patterns.md": "f4d8e926d9ede4d3c0df7629a65e93d92ad61e94f2f1b3ce55587bd1e05b27e8",
-    ".agents/skills/composer/SKILL.md": "6107f39632430ed774585e14a9fa091bb0216ed3a1bb71559062f3fc4b664ad1",
+    ".agents/skills/composer/outline-template.md": "7225e8a8ab7fdb554def792d740d1c807d160906dfa329a9d7cd87861887800d",
+    ".agents/skills/composer/patterns.md": "fa7cb19e6ea97fce5237d8447295e6ff55cde3b58c1c4fa79ebeb4a8ea106ed7",
+    ".agents/skills/composer/SKILL.md": "87b296b6753777259f595595656eb8bb02a89a0d2b5120c3f6381c52ce9b28b8",
     ".agents/skills/install-praxity/SKILL.md": "3cda306aa0c8f6d1c88dbf20c12263eee0f68d66bce0e2f08c824fc79299a8aa",
     ".agents/skills/studio-editor/references/annotation-examples.md": "f2fb3bdcea363192e69a29baf901d7865098575d7b8ec2acbe5d00adbc1982ef",
     ".agents/skills/studio-editor/references/review-cli.md": "bcf6aaeb70227b0b38ef6b750edcfaa718f8b5d22ee33b6c789ce2e4dc9487ca",

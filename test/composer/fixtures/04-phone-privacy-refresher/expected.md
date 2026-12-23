@@ -24,6 +24,7 @@ Doesn't fit: `self-check`, `write-distractors`, `first-answer`, `retrieval-sheet
 
 ```json
 {
+  "forms": ["course"],
   "required": [["check-first"], ["dialogue-branching", "scenario"], ["final-check"]],
   "allowed": ["knowledge-check", "dont-know", "hotspot", "worked-example", "checklist", "action-plan"],
   "forbidden": ["test-out", "self-check", "write-distractors", "first-answer", "retrieval-sheet"],

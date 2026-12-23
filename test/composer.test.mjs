@@ -90,9 +90,10 @@ test('drafts receive a temporary accessibility-check export with retained findin
   assert.match(template, /## Status\nDraft\. Blocking reasons:/);
 });
 
-test('composer fixtures cover all five briefs', () => {
-  assert.deepEqual(readdirSync(join(assets, 'fixtures')).sort(), cases.map(([id]) => id));
-  for (const [id] of cases) assert.ok(readFileSync(join(assets, 'fixtures', id, 'brief.md'), 'utf8').trim());
+test('composer fixtures cover all six briefs', () => {
+  const ids = [...cases.map(([id]) => id), '06-water-shutoff-notice'];
+  assert.deepEqual(readdirSync(join(assets, 'fixtures')).sort(), ids);
+  for (const id of ids) assert.ok(readFileSync(join(assets, 'fixtures', id, 'brief.md'), 'utf8').trim());
 });
 
 for (const [id, patterns, fix] of cases) test(`composer selection CLI checks ${id} against expected.md`, t => {
@@ -100,6 +101,7 @@ for (const [id, patterns, fix] of cases) test(`composer selection CLI checks ${i
   t.after(() => rmSync(directory, { recursive: true }));
   const outline = join(directory, 'outline.md');
   const selection = {
+    form: 'course',
     barriers: [
       { id: 'b1', category: 'knowledge' },
       ...(fix ? [{ id: 'environment', category: 'environment' }] : []),
@@ -118,6 +120,10 @@ for (const [id, patterns, fix] of cases) test(`composer selection CLI checks ${i
   assert.equal(passing.status, 0);
   assert.equal(passing.pass, true);
   assert.deepEqual(passing.chosen, patterns);
+
+  const jobAidOnly = run({ ...selection, form: 'job-aid' });
+  assert.equal(jobAidOnly.status, 1);
+  assert.equal(jobAidOnly.wrongForm, true);
 
   const missing = run({ ...selection, patterns: [] });
   assert.equal(missing.status, 1);
@@ -168,5 +174,50 @@ for (const [id, patterns, fix] of cases) test(`composer selection CLI checks ${i
       const extraEmptyFix = run({ ...selection, outsideCourse: [...selection.outsideCourse, { barrier: 'environment', fix: empty }] });
       assert.equal(extraEmptyFix.status, 1, 'A valid fix must not hide an empty one');
     }
+  }
+});
+
+test('composer selection CLI lets a counter card cover the forgotten store limits', t => {
+  const directory = mkdtempSync(join(tmpdir(), 'rubato-composer-'));
+  t.after(() => rmSync(directory, { recursive: true }));
+  const outline = join(directory, 'outline.md');
+  const run = jobAids => {
+    writeFileSync(outline, '```json\n' + JSON.stringify({
+      form: 'course',
+      barriers: [{ id: 'b1', category: 'knowledge' }, { id: 'b2', category: 'skill' }, { id: 'b3', category: 'environment' }],
+      jobAids,
+      patterns: [{ pattern: 'scenario', barriers: ['b2'] }],
+      outsideCourse: [{ barrier: 'b3', fix: 'Correct the old till limits.' }],
+    }) + '\n```\n');
+    return spawnSync(process.execPath, [join(assets, 'score-selection.mjs'), outline, join(assets, 'fixtures', '01-store-returns', 'expected.md')], { encoding: 'utf8', timeout: 10_000 }).status;
+  };
+  assert.equal(run([{ barrier: 'b1', aid: 'A counter card with the three limits.' }]), 0);
+  assert.equal(run([]), 1);
+});
+
+test('composer selection CLI accepts a job aid and refuses a course when looking the steps up is enough', t => {
+  const directory = mkdtempSync(join(tmpdir(), 'rubato-composer-'));
+  t.after(() => rmSync(directory, { recursive: true }));
+  const outline = join(directory, 'outline.md');
+  const run = value => {
+    writeFileSync(outline, '```json\n' + JSON.stringify(value) + '\n```\n');
+    const result = spawnSync(process.execPath, [join(assets, 'score-selection.mjs'), outline, join(assets, 'fixtures', '06-water-shutoff-notice', 'expected.md')], { encoding: 'utf8', timeout: 10_000 });
+    assert.equal(result.stderr, '');
+    return { status: result.status, ...JSON.parse(result.stdout) };
+  };
+  const selection = {
+    form: 'job-aid',
+    barriers: [{ id: 'b1', category: 'knowledge' }, { id: 'b2', category: 'environment' }],
+    jobAids: [{ barrier: 'b1', aid: 'A numbered procedure at the desk.' }],
+    patterns: [],
+  };
+  assert.equal(run(selection).status, 0);
+  assert.equal(run({ ...selection, form: 'course' }).wrongForm, true);
+  assert.equal(run({ ...selection, form: undefined }).wrongForm, true);
+  assert.equal(run({ ...selection, jobAids: [] }).wrongForm, true);
+  for (const entry of [{ barrier: 'b2', aid: 'A card.' }, { barrier: 'missing', aid: 'A card.' }, { barrier: 'b1', aid: ' ' }]) {
+    const invalid = run({ ...selection, jobAids: [entry] });
+    assert.equal(invalid.status, 1);
+    assert.equal(invalid.invalidJobAids.length, 1);
   }
 });

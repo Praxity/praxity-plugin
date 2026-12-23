@@ -23,6 +23,7 @@ Doesn't fit: `final-check` (no scores wanted), `retrieval-sheet`, `flashcards`, 
 
 ```json
 {
+  "forms": ["practice", "course"],
   "required": [["self-check"], ["worked-example"]],
   "allowed": ["sort", "knowledge-check", "action-plan", "dont-know", "hotspot"],
   "forbidden": ["final-check", "check-first", "test-out", "retrieval-sheet", "flashcards"],

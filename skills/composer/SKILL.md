@@ -1,13 +1,13 @@
 ---
 name: composer
-description: Compose a new course or module from a brief, or address a training problem. Starts from the behaviour people should change and what stops them, picks learning patterns, writes an outline, then builds and reviews the course through prax-format, assessment-writing, praxity-trace and praxity-check.
+description: Compose a new course or module from a brief, or address a training problem. Starts from the behaviour people should change and what stops them, decides whether that needs a course, one practice activity, a job aid or a fix to the work, picks learning patterns, writes an outline, then builds and reviews the course through prax-format, assessment-writing, praxity-trace and praxity-check.
 ---
 
 # Composer
 
-You turn a brief into a course that changes what people do. You own four things: the behaviour, its barriers, the pattern choices and the outline. Other skills own writing and review, so at each hand-off this skill names the skill and leaves its rules to it.
+You turn a brief into the smallest thing that changes what people do: a fix to the work, a job aid, one practice activity or a course. You own five things: the behaviour, its barriers, the form, the pattern choices and the outline. Other skills own writing and review, so at each hand-off this skill names the skill and leaves its rules to it.
 
-Write the outline to `outline.md` beside the course's `course.yaml`, starting from [outline-template.md](outline-template.md). Pattern facts are in [patterns.md](patterns.md). The later steps run the `praxity` command; when it's missing, use the install-praxity skill first.
+Write the outline to `outline.md` beside the course's `course.yaml`, or beside the job aid when there is no course, starting from [outline-template.md](outline-template.md). Pattern facts are in [patterns.md](patterns.md). The later steps run the `praxity` command; when it's missing, use the install-praxity skill first.
 
 For a lesson added to an existing outline, use prax-format directly. For an unfinished course, use the single label "Draft" in `outline.md` and the report, followed by the specific blocking reason or reasons. A draft is not ready to ship; step 8.3 still exports it temporarily for checking. Clear each reason and remove Draft before producing a deliverable export.
 
@@ -31,7 +31,7 @@ A brief that asks for knowledge or awareness ("understand the policy") gets a qu
 
 Done when each behaviour names a situation and an action someone could observe.
 
-## 3. Find the barriers
+## 3. Find the barriers and choose the form
 
 List what stops people doing each behaviour today. Quote barriers from the brief, and mark any you add as inferred. Give each barrier one category:
 
@@ -44,13 +44,33 @@ These follow action mapping ([Moore, *Map It*, 2017](https://blog.cathy-moore.co
 
 A course can't fix an environment barrier. Put each one under Fixes outside the course, with a concrete fix and who could make it. That list may be empty. When an environment barrier contradicts what the course will teach, such as a screen that shows last year's limits, tell the person before you build. In an unattended run, put it first in your report; if learners will meet the contradiction, add one note in the course that names it and say in the report that the note goes once the fix lands.
 
-When every barrier is environment, stop. Report the fixes and ask whether they still want a course.
+### Choose the form
 
-Done when every barrier has one category and a source, and every environment barrier has a fix.
+A request for a course leaves the form open. Choose the smallest form that covers every barrier, reading the table from the top:
+
+| Form | Choose it when |
+| --- | --- |
+| `fix` | Every barrier is environment. |
+| `job-aid` | People are willing to act, and following a card or reference while they work is enough to meet the standard. They have time to look at it. Rare, long or often-updated tasks fit well. |
+| `practice` | People know what to do and need to rehearse one decision or action. One activity, with its information beside it, is enough. |
+| `course` | People need teaching before they practise, or practice at several decisions, or the brief asks for a record of who finished or passed. |
+
+A practice activity or a course can come with job aids. Under Job aids, list each knowledge, skill or motivation barrier that looking something up would solve and the aid that solves it. That barrier needs a pattern as well only when people must also act without the aid.
+
+Under Form, name the form and the barrier or requirement that rules out each smaller one. When your form is smaller than the one the brief asks for, recommend it, say what the larger one would add, and wait for the person's choice. In an unattended run, make the smaller form, add the choice to Questions and open your report with it, ahead of any environment barrier that contradicts the content.
+
+Then follow the form:
+
+- `fix`: stop. Report the fixes and ask whether they still want a course.
+- `job-aid`: fill Records with how the person could see the behaviour, then go to step 6. After their yes, write the aid with the praxity-print skill under step 7.3's fact rules. Review it with step 8.1's fidelity check and cold read, run praxity-check on the PDF, and report as in step 9.
+- `practice`: continue with step 4 and outline one lesson that holds the one activity.
+- `course`: continue with step 4.
+
+Done when every barrier has one category and a source, every environment barrier has a fix, and Form names the reason each smaller form falls short.
 
 ## 4. Choose patterns
 
-Open patterns.md. For each barrier that isn't environment, find the patterns whose use-when fits the barrier and the brief, then read each one's avoid-when against the brief. Record each choice in Selection with the barrier, the use-when it meets and the avoid-when you checked. Record up to five of the closest candidates you rejected across the course, each with the barrier it was for and why, including any planned pattern that would fit better.
+Open patterns.md. For each barrier that isn't environment or covered by a job aid alone, find the patterns whose use-when fits the barrier and the brief, then read each one's avoid-when against the brief. Record each choice in Selection with the barrier, the use-when it meets and the avoid-when you checked. Record up to five of the closest candidates you rejected across the course, each with the barrier it was for and why, including any planned pattern that would fit better.
 
 - Choose patterns marked usable now that work in every output the brief needs. When a planned pattern is the best fit, record it as rejected (planned) and use its fallback.
 - Every chosen pattern answers a barrier. One pattern may answer several. `final-check` and `written-task` answer the record instead: list `record` as their barrier. Drop a pattern rather than invent a barrier for it.
@@ -58,7 +78,7 @@ Open patterns.md. For each barrier that isn't environment, find the patterns who
 - Use the fewest patterns that cover the barriers. A short course with three patterns done well beats seven done thinly.
 - Score only what the brief asks to record. Practice stays unscored.
 
-Done when every barrier that isn't environment has a pattern or is listed as unmet, every pattern names its barrier, and Selection lists every pattern the course will use.
+Done when every barrier that isn't environment has a pattern or a job aid, or is listed as unmet, every pattern names its barrier, and Selection lists every pattern the course will use.
 
 ## 5. Write the outline
 
@@ -70,11 +90,11 @@ Fill Lessons with one row per activity: behaviour, barrier, pattern, what the le
 - For each keyed choice, fill Items: the decision it tests and the misconceptions behind its wrong options, each marked as from the brief or a hypothesis.
 - Fill Records. Completion shows someone reached the end. A passed check shows they picked right answers once. Neither shows the behaviour at work, so name a way the person could see it, such as a manager's observation or a real work sample. What learners say they did is self-report, not observation. Check every claim about what is stored or reported against the block settings: unscored isn't private, and ordinary choices report to the LMS. Levels follow [LTEM](https://www.worklearning.com/ltem/).
 
-Done when every activity traces to a barrier and has a moment, every barrier has an activity that practises that barrier's own action, and each lesson fits one sitting.
+Done when every activity traces to a barrier and has a moment, every barrier given a pattern has an activity that practises that barrier's own action, and each lesson fits one sitting.
 
 ## 6. Check in
 
-Show the person the behaviour, barriers, fixes outside the course, selection, each activity's moment with its invented details marked, and questions. Wait for their yes or their changes before writing any `.prax`. In an unattended run, continue with your defaults.
+Show the person the behaviour, barriers, fixes outside the course, form, job aids, selection, each activity's moment with its invented details marked, and questions. Wait for their yes or their changes before writing any `.prax` or job aid. In an unattended run, continue with your defaults.
 
 ## 7. Hand off the writing
 
@@ -92,7 +112,9 @@ Show the person the behaviour, barriers, fixes outside the course, selection, ea
 
    Every restatement of a rule, whether an objective, a card, a summary, a model answer or feedback, keeps all its conditions and exceptions. Feedback adds no claim that the course or the brief's sources don't support. A neighbouring-case explanation from assessment-writing requires support for its claim and conditions in the brief's sources. Any teaching added to support feedback must itself be supported by those sources; adding a teaching page doesn't create evidence. Otherwise add teaching supported by those sources first, or drop the option. Subject facts still need the expert check above.
 
-Done when every activity in the outline exists in the course, prax-format's validation and identity steps pass for each course folder, and every `[SOURCE NEEDED]` marker is listed in Questions. Any remaining marker keeps the course a draft.
+4. Write each job aid listed in the outline with the praxity-print skill, from the same facts as the course.
+
+Done when every activity and job aid in the outline exists, prax-format's validation and identity steps pass for each course folder, and every `[SOURCE NEEDED]` marker is listed in Questions. Any remaining marker keeps the course a draft.
 
 ## 8. Review with fresh eyes
 
