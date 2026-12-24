@@ -25,6 +25,7 @@ Doesn't fit: `check-first` and `test-out` (every student must do every part), `f
 
 ```json
 {
+  "forms": ["course"],
   "required": [["knowledge-check", "dont-know"], ["self-check"]],
   "allowed": ["worked-example", "sort", "scenario", "flashcards", "written-task"],
   "forbidden": ["check-first", "test-out", "final-check"],

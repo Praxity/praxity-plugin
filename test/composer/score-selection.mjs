@@ -11,11 +11,20 @@ export function score(selection, expected) {
   const envelope = new Set([...expected.required.flat(), ...expected.allowed]);
   const barriers = new Map((selection.barriers ?? []).map((barrier) => [barrier.id, barrier]));
   const outsideCourse = selection.outsideCourse ?? [];
+  const jobAids = selection.jobAids ?? [];
   const invalidOutsideCourse = outsideCourse.filter((entry) => barriers.get(entry.barrier)?.category !== 'environment'
     || typeof entry.fix !== 'string' || !entry.fix.trim());
+  const invalidJobAids = jobAids.filter((entry) => !barriers.has(entry.barrier)
+    || barriers.get(entry.barrier).category === 'environment'
+    || typeof entry.aid !== 'string' || !entry.aid.trim());
   const result = {
     chosen,
-    missingRequired: expected.required.filter((group) => !group.some((id) => chosen.includes(id))),
+    form: selection.form ?? null,
+    wrongForm: !expected.forms.includes(selection.form)
+      || (selection.form === 'job-aid' && !jobAids.length),
+    invalidJobAids,
+    missingRequired: expected.required.filter((group) => !group.some((id) => chosen.includes(id)
+      || (id === 'job-aid' && jobAids.length > 0))),
     forbidden: chosen.filter((id) => expected.forbidden.includes(id)),
     outsideEnvelope: chosen.filter((id) => !envelope.has(id) && !expected.forbidden.includes(id)),
     untracedPatterns: selection.patterns.filter((p) => !Array.isArray(p.barriers) || !p.barriers.length
@@ -24,15 +33,16 @@ export function score(selection, expected) {
     invalidOutsideCourse,
     environmentFlagged: outsideCourse.length - invalidOutsideCourse.length,
   };
-  result.pass = !result.missingRequired.length && !result.forbidden.length && !result.outsideEnvelope.length
+  result.pass = !result.wrongForm && !result.invalidJobAids.length && !result.missingRequired.length && !result.forbidden.length && !result.outsideEnvelope.length
     && !result.untracedPatterns.length && !result.invalidOutsideCourse.length
     && (expected.environment.length === 0 || result.environmentFlagged > 0);
   return result;
 }
 
 if (process.argv[2] === '--self-test') {
-  const expected = { required: [['a', 'b'], ['c']], allowed: ['d'], forbidden: ['x'], environment: ['e'] };
+  const expected = { forms: ['course'], required: [['a', 'b'], ['c']], allowed: ['d'], forbidden: ['x'], environment: ['e'] };
   const ok = score({
+    form: 'course',
     barriers: [{ id: 'k1', category: 'knowledge' }, { id: 'k2', category: 'skill' }, { id: 'e', category: 'environment' }],
     patterns: [{ pattern: 'b', barriers: ['k1'] }, { pattern: 'c', barriers: ['k2'] }],
     outsideCourse: [{ barrier: 'e', fix: 'Correct the display.' }],

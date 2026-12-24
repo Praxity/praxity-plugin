@@ -96,7 +96,7 @@ Output matters. Rules (show, hide, jump) run only in Pages: Guided slides and PD
 
 ### checklist
 - Studio: now. `::: checklist` in the course.
-- Answers: knowledge for rare or long tasks. A card at the point of work is a fix outside the course; the praxity-print skill can make it from the same list.
+- Answers: knowledge for rare or long tasks. A card people use while they work is a job aid; step 3 of the composer skill decides when one is enough without a course.
 - Use when the task is rare, has several steps, and people can look at a card while doing it.
 - Avoid when the moment leaves no time to look anything up.
 

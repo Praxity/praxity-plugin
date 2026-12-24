@@ -1,6 +1,6 @@
 # Outline template
 
-Copy this into `outline.md` beside the course's `course.yaml`. The person reads the prose sections. The Selection section holds only a JSON block; keep its keys exactly as shown so the selection scorer can parse it.
+Copy this into `outline.md` beside the course's `course.yaml`, or beside the job aid when there is no course. A `fix` or `job-aid` outline leaves out Lessons, Items and Facilitator notes and keeps `patterns` and `rejected` empty. The person reads the prose sections. The Selection section holds only a JSON block; keep its keys exactly as shown so the selection scorer can parse it.
 
 ```markdown
 # <Course title>: outline
@@ -27,6 +27,12 @@ Draft. Blocking reasons: <each specific unresolved source, expert, bank or revie
 
 ## Fixes outside the course
 - <barrier id>: <who changes what>. (Or "None.")
+
+## Form
+<fix, job-aid, practice or course>. <The barrier or requirement that rules out each smaller form.>
+
+## Job aids
+- <barrier id>: <the aid, and where people look at it>. (Or "None.")
 
 ## Selection
 <the JSON block below>
@@ -57,6 +63,8 @@ The Selection JSON:
 {
   "behaviours": [{ "id": "b1", "text": "" }],
   "barriers": [{ "id": "b1-forgets", "behaviours": ["b1"], "category": "knowledge", "text": "", "source": "brief" }],
+  "form": "course",
+  "jobAids": [{ "barrier": "", "aid": "" }],
   "patterns": [{ "pattern": "flashcards", "barriers": ["b1-forgets"], "useWhen": "", "avoidWhenChecked": "" }],
   "rejected": [{ "pattern": "test-out", "reason": "" }],
   "outsideCourse": [{ "barrier": "", "fix": "" }],
@@ -68,6 +76,7 @@ The Selection JSON:
 - `category` is one of `knowledge`, `skill`, `motivation`, `environment`.
 - `source` is `brief` or `inferred`.
 - `pattern` is an id from `patterns.md`.
-- `outsideCourse` and `unmet` may be empty lists.
+- `form` is one of `fix`, `job-aid`, `practice`, `course`.
+- `jobAids`, `outsideCourse` and `unmet` may be empty lists. An `outsideCourse` barrier is always `environment`; a `jobAids` barrier never is.
 - `final-check` and `written-task` list `"record"` in `barriers`.
 - A rejected planned pattern's reason starts with `planned:`.
