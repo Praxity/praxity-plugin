@@ -61,21 +61,10 @@ export function installation(t, options = {}) {
   writeFileSync(join(bin, 'uname'), '#!/bin/sh\ncase "$1" in -s) echo Darwin;; -m) echo arm64;; *) exit 99;; esac\n', { mode: 0o755 });
   if (process.platform === 'win32') {
     writeFileSync(join(bin, 'shasum'), '#!/bin/sh\n[ "$1" = -a ] && [ "$2" = 256 ] || exit 99\nshift 2\nexec sha256sum "$@"\n', { mode: 0o755 });
-    writeFileSync(join(bin, 'ps'), '#!/bin/sh\n[ "$*" = "-A -ww -o pid=,args=" ] || exit 99\n', { mode: 0o755 });
     const init = join(root, 'bash-env'); writeFileSync(init, `export PATH=${quote(posix(bin))}:"$PATH"\n`);
     env.BASH_ENV = posix(init);
   } else env.PATH = `${bin}:${process.env.PATH}`;
   const install = (extra = '') => shell(`sh ${quote(posix(join(repository, 'install.sh')))} --manifest ${quote(pathToFileURL(manifest).href)} --platform darwin-arm64 ${extra}`, { env });
   const action = command => shell(`sh ${quote(posix(join(repository, 'install.sh')))} ${command}`, { env });
   return { root, home, pack, manifest, save, env, install, action, toolkit: join(home, '.praxity/toolkit') };
-}
-
-export function replaceInstalled(setup, version, file, bytes) {
-  const folder = join(setup.toolkit, version), stateFile = join(folder, 'state.json');
-  const digest = data => createHash('sha256').update(data).digest('hex');
-  writeFileSync(join(folder, file), bytes);
-  const state = JSON.parse(readFileSync(stateFile, 'utf8'));
-  state.files[file] = digest(bytes);
-  if (file === 'pack.json') state.manifestSha256 = digest(bytes);
-  writeFileSync(stateFile, JSON.stringify(state, null, 2) + '\n');
 }

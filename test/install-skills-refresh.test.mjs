@@ -48,6 +48,25 @@ test('an upgrade refreshes changed tool skills for both recorded adapters', t =>
   assert.deepEqual(JSON.parse(readFileSync(join(setup.home, '.praxity/toolkit-skills.json'))).hosts, ['claude', 'codex']);
 });
 
+test('an upgrade drops an earlier Import and its managed skill, and rollback restores the old pack', t => {
+  const setup = installation(t, { tools: ['studio', 'import'], legacyImport: true });
+  passed(setup.install());
+  const praxity = args => shell(`${quote(posix(join(setup.home, '.praxity/bin/praxity')))} ${args}`, { env: setup.env });
+  passed(praxity('skills install --host claude --scope user'));
+  const skill = join(setup.home, '.claude/skills/fixture-import/SKILL.md');
+  const original = readFileSync(skill, 'utf8');
+  setup.pack.tools = setup.pack.tools.filter(tool => tool.id !== 'import');
+  setup.pack.version = '0.2.0'; setup.save();
+  passed(setup.install());
+  assert.equal(JSON.parse(praxity('version').stdout).tools.some(tool => tool.id === 'import'), false);
+  assert.equal(existsSync(skill), false);
+  assert.equal(praxity('import old-course.zip').stderr, "Import isn't included in this release.\n");
+  passed(praxity('rollback'));
+  assert.equal(JSON.parse(praxity('version').stdout).pack, '0.1.0');
+  passed(praxity('skills refresh --scope user'));
+  assert.equal(readFileSync(skill, 'utf8'), original);
+});
+
 test('a reinstall backs up edited skill folders before replacing them', t => {
   const setup = installation(t);
   passed(setup.install());
