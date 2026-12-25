@@ -1,9 +1,9 @@
 ---
 name: studio-editor
-description: Open Praxity Studio so a person can read a course as learners see it or fix its text by hand, turn T3 preview annotations into guarded source edits, and read Studio review comments. Use to show or restart Studio, enable review mode or leave comments, when the person points at something on the page to change, or to fix comments left in Studio's review mode (Trace report comments belong to praxity-trace).
+description: Open Praxity Studio so a person can read a course as learners see it and leave review comments, and turn T3 preview annotations and those comments into guarded source edits. Use to show or restart Studio, enable review mode or leave comments, when the person points at something on the page to change, or to fix comments left in Studio's review mode (Trace report comments belong to praxity-trace).
 ---
 
-Course syntax, validation, identity and export belong to the prax-format skill. Use the course folder as the working directory. `praxity` below means `~/.praxity/bin/praxity` whenever `praxity` is not on PATH.
+Course syntax, validation, identity and export belong to the prax-format skill. Use the course folder as the working directory. If `praxity` is on PATH, use it for every command below, including those written with `~/.praxity/bin/praxity`. Otherwise use Rubato's launcher, `~/.praxity/bin/praxity`.
 
 ## Open Studio
 
@@ -15,6 +15,8 @@ Before every open or restart, run identity init for the folder:
 ```
 
 If init reports anything other than `ok: true`, stop: don't open Studio, and follow the prax-format skill's identity rule.
+
+If a lesson has an error that init accepts, Studio opens a page that lists every lesson error with its file and line. Fix them in the source, then choose Check again.
 
 The generated T3 Open in Studio and export actions run this initialization gate
 for the same course. On failure they show Studio's report and stop; ask the person
@@ -33,10 +35,10 @@ If preview tools are missing or refuse, or the host isn't T3, use the host's bro
 Studio opens the learner page in Read mode. Tell the person what they can do there:
 
 - Read the page exactly as learners get it.
-- Switch to Edit text to fix headings, paragraphs, list items, choices, feedback and captions in place. Enter or leaving the field saves; Escape cancels.
-- Use T3's annotation tool to point at something and ask for a change. Insert, move, delete and layout changes go through you and the `.prax` source.
+- With `--review`, comment on a passage, a block or the page, show the answers, and read the list of problems on the page.
+- Use T3's annotation tool to point at something and ask for a change. Studio has no text editing in the browser: text, insert, move, delete and layout changes all go through you and the `.prax` source.
 
-Keep Studio running while the person works. On cancellation, process death or a failed preview, report the error and keep the course files. To restart deliberately, let the person save, then stop the old process. Run identity init, then launch again, capture the fresh URL, navigate with `open: true` and discard the old URL. Stop the process you started when the person is done.
+Keep Studio running while the person works. On cancellation, process death or a failed preview, report the error and keep the course files. To restart deliberately, let the person send any open comment, then stop the old process. Run identity init, then launch again, capture the fresh URL, navigate with `open: true` and discard the old URL. Stop the process you started when the person is done.
 
 ## Act on an annotation
 
@@ -91,9 +93,9 @@ praxity edit . <operation> --at <nodeId> --expect-revision <fileRevision> --dry-
 praxity edit . <operation> --at <nodeId> --expect-revision <fileRevision> --json
 ```
 
-Add the operation's `--arg` values to both commands. Check the dry run's `mapping`, `files` and planned change against the block, then write with the same arguments minus `--dry-run`. `--expect-revision` refuses the write if the lesson changed after you inspected it, including a save the person made in Studio; inspect again and start over. A longer move among siblings repeats `moveBlocks`, inspecting again before each step. The command records identity in the same write.
+Add the operation's `--arg` values to both commands. Check the dry run's `mapping`, `files` and planned change against the block, then write with the same arguments minus `--dry-run`. `--expect-revision` refuses the write if the lesson changed after you inspected it; inspect again and start over. A longer move among siblings repeats `moveBlocks`, inspecting again before each step. The command records identity in the same write.
 
-Edit the source by hand only when no operation above covers the change, such as a move to another page. Ask the person to stop editing that lesson in Studio first. Immediately before writing, run `praxity inspect . --blocks --json` again; if the file's `fileRevision` or the entry's `startLine`, `endLine` or `source` changed, start over. Change only those lines and the destination with the prax-format skill, then validate and run identity init.
+Edit the source by hand only when no operation above covers the change, such as a move to another page. Immediately before writing, run `praxity inspect . --blocks --json` again; if the file's `fileRevision` or the entry's `startLine`, `endLine` or `source` changed, start over. Change only those lines and the destination with the prax-format skill, then validate and run identity init.
 
 ### Selector resolver
 

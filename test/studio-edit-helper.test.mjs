@@ -95,3 +95,16 @@ test('file-backed CLI refuses malformed input without echoing its contents and p
   writeFileSync(input, '["comments", "list", "."]');
   assert.equal(spawnSync(process.execPath, [helper, input, fake]).status, 3);
 });
+
+test('helper runs praxity from PATH first, then the Rubato launcher', { skip: process.platform === 'win32' }, t => {
+  const root = mkdtempSync(join(tmpdir(), 'studio-edit-path-'));
+  t.after(() => rmSync(root, { recursive: true }));
+  const npm = join(root, 'npm'), rubato = join(root, '.praxity/bin'), input = join(root, 'args.json');
+  for (const folder of [npm, rubato]) mkdirSync(folder, { recursive: true });
+  writeFileSync(input, '["identity"]');
+  writeFileSync(join(npm, 'praxity'), '#!/bin/sh\nprintf "npm $1"\n', { mode: 0o755 });
+  writeFileSync(join(rubato, 'praxity'), '#!/bin/sh\nprintf "rubato $1"\n', { mode: 0o755 });
+  const run = PATH => spawnSync(process.execPath, [helper, input], { env: { HOME: root, PATH }, encoding: 'utf8' }).stdout;
+  assert.equal(run(npm), 'npm identity');
+  assert.equal(run(join(root, 'empty')), 'rubato identity');
+});

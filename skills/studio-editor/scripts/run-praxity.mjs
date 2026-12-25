@@ -8,12 +8,19 @@ try {
   if (process.argv.length < 3 || process.argv.length > 4) throw new Error('usage');
   const args = JSON.parse(readFileSync(process.argv[2], 'utf8'));
   if (!Array.isArray(args) || !args.every(arg => typeof arg === 'string')) throw new Error('arguments');
-  const executable = process.argv[3] ?? join(homedir(), '.praxity/bin/praxity');
-  const script = /\.(?:mjs|js)$/i.test(executable);
+  const run = executable => {
+    const script = /\.(?:mjs|js)$/i.test(executable);
+    execFileSync(script ? process.execPath : executable, script ? [executable, ...args] : args, {
+      stdio: 'inherit', shell: false,
+    });
+  };
   launching = true;
-  execFileSync(script ? process.execPath : executable, script ? [executable, ...args] : args, {
-    stdio: 'inherit', shell: false,
-  });
+  try {
+    run(process.argv[3] ?? 'praxity');
+  } catch (error) {
+    if (process.argv[3] || error.code !== 'ENOENT') throw error;
+    run(join(homedir(), '.praxity/bin/praxity'));
+  }
 } catch (error) {
   if (Number.isInteger(error.status) && error.status > 0) process.exitCode = error.status;
   else {
