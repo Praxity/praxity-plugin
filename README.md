@@ -118,8 +118,7 @@ checksum leaves the old pack active, and the previous pack remains available to
 Installation refreshes owned user skills. In each course with project skills, run
 `praxity skills refresh --scope project`. Start a new host session if it needs to
 discover changed skills. Packs installed earlier may still have
-`praxity update`; it follows published releases only and finds nothing newer than
-`v0.1.1`.
+`praxity update`, which now stops with an error. Use the steps above instead.
 
 `praxity version`, also available as `praxity --version`, reports the active pack and `studioSha`. The manifest records
 the full tested Studio commit in the Studio tool's optional `sourceRevision` field.

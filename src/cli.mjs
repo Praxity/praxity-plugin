@@ -92,6 +92,7 @@ export async function runCli(args, context, dependencies = {}) {
     if (!selected.length) print('No installed tools have setup commands.');
     return code;
   }
+  if (command === 'update') throw new Error('praxity update is gone. Download the repository again and run `sh install.sh` from the new folder.');
   if (command === 'import') throw new Error("Import isn't included in this release.");
   const tool = context.pack.tools.find(tool => tool.id === (['check', 'trace', 'print'].includes(command) ? command : 'studio'));
   if (!tool) throw new Error('Studio is absent from the manifest');

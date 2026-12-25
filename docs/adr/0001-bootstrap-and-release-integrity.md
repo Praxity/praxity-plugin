@@ -24,7 +24,7 @@ Sources: [install.sh](https://github.com/Praxity/rubato/blob/d69cdbaf33839355ac1
 
 ## Publishing and update removed, 2026-12-25
 
-`v0.1.1` is the last packaged release. The script that published packs, the CI job that staged its draft assets and `praxity update` are gone. The update command followed published releases only, so it found nothing newer. A person updates by running `install.sh` from a newer checkout, which verifies every archive against `pack.json`. Installed packs carry their own code and keep working.
+`v0.1.1` is the last packaged release. The script that published packs, the CI job that staged its draft assets and `praxity update` are gone. The update command followed published releases only, and it now stops with "Invalid official stable release". A person updates by running `install.sh` from a newer checkout, which verifies every archive against `pack.json`. Installed packs carry their own code and keep working.
 
 ## Consequences
 

@@ -107,3 +107,7 @@ for (const legacy of [false, true]) test(`Import CLI is unavailable with legacy 
   assert.equal(result.stdout, '');
   assert.equal(result.stderr, "Import isn't included in this release.\n");
 });
+
+test('praxity update says how to update instead of starting Studio', async () => {
+  await assert.rejects(runCli(['update'], {}, { execute: () => assert.fail('started a tool') }), /run `sh install\.sh`/);
+});
