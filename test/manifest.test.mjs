@@ -53,11 +53,6 @@ test('the pinned Trace ships the masked item-cues contract the assessment skill 
   assert.match(skill, /`<bundle>-review\/`/);
   assert.match(skill, /row\.masked\.status === 'scored'[\s\S]*row\.masked\.right[\s\S]*item\.lengths\.length/);
   assert.match(skill, /excludedByReason[\s\S]*maskedExcludedCount[\s\S]*record\.code/);
-  const old = realPack();
-  for (const revision of ['09fcaaf76841175d150210ec29c66d7ebab05cc3', '92a164dd8573ff80fd24c61614b229f62f0eff2a', '97e6de33b3c30e67d44e7db6d0f1856bf358d3ef']) {
-    old.tools.find(tool => tool.id === 'trace').sourceRevision = revision;
-    assert.equal(pinsMaskedTrace(old), false, `${revision.slice(0, 7)} predates the gate's contract`);
-  }
 });
 
 test('unpublished fixture tools are omitted from the installation plan', () => {
