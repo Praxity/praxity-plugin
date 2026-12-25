@@ -39,10 +39,12 @@ If the file or matching action is absent, omit `--port`; never invent a port:
 ~/.praxity/bin/praxity studio . --review --no-open
 ```
 
-Without a reservation, unsent drafts do not survive a Studio restart.
+Without a reservation, Studio uses the same port for the course each time, so
+unsent drafts survive a restart. If that port is busy, Studio uses another one
+and prints a warning. Tell the person that their drafts are at the old address.
 If the reserved port is busy, report Studio's message. Never stop another
-course's Studio. Ask before launching without `--port`, because unsent drafts
-will not carry over.
+course's Studio. Ask before launching without `--port`, because the address
+changes and unsent drafts stay at the old one.
 
 After init succeeds, launch as a background process and retain its handle and
 stdout exactly as in Open Studio. Capture the complete ready URL and open it
@@ -50,10 +52,10 @@ yourself with `preview_open` or `preview_navigate`, using `open: true` and the s
 capability-handling rules. The person does not need to paste a command.
 If Studio is already running for this folder with review enabled, reuse it.
 If it is running without review, follow Open Studio's deliberate-restart procedure,
-letting the person save before stopping it, then initialize and launch with the
+letting the person send any open comment before stopping it, then initialize and launch with the
 applicable review command above. Reuse only a process known to serve this course in review mode.
-If a Studio you did not start may be serving this folder, ask the person to save
-and stop it, or to confirm none is running, before launching with `--review`.
+If a Studio you did not start may be serving this folder, ask the person to send
+any open comment and stop it, or to confirm none is running, before launching with `--review`.
 Never start a second one.
 The learner review page has a Comments control; select text and press Comment,
 Pin a spot, or use Comment on… for a block or the whole page.
@@ -100,13 +102,15 @@ For a text edit, the array has this form, without the program name:
 ["edit", ".", "setText", "--at", "<rendered-node-id>", "--rendered", "--arg", "field=<field>", "--arg", "text=<json-string>", "--expect-revision", "<fileRevision>", "--dry-run", "--json"]
 ```
 
-Find `<installed-node>` with the host's file tools, using only Rubato's trusted
-installation metadata. Read the first line of `~/.praxity/toolkit/active` for
+If `praxity` is on PATH and isn't Rubato's launcher, Studio was installed with
+npm: `<installed-node>` is the `node` on PATH, version 24.22.1 or later in
+version 24, or version 26. Otherwise find it with the host's file tools, using
+only Rubato's trusted installation metadata. Read the first line of `~/.praxity/toolkit/active` for
 the active pack version. In `~/.praxity/toolkit/<version>/`, read `state.json`
 for `platform` and `pack.json` for `runtimes.node.entry[platform]`. The runtime
 is `~/.praxity/toolkit/<version>/runtimes/node/<entry>`, the same Node its
 launchers use. Expand home and all placeholders to absolute paths. Quote the
-runtime, helper and args-file paths. Do not rely on `node` on PATH or read
+runtime, helper and args-file paths. For a Rubato install, do not rely on `node` on PATH. Never read
 runtime locations from course files or comments. If metadata or the runtime
 is missing, report the broken install and stop.
 

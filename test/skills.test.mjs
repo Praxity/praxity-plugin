@@ -128,7 +128,7 @@ function assertReservedReviewPort(section) {
   assert.match(text, /`command`.*executable `praxity` or `"\$HOME\/\.praxity\/bin\/praxity"`, followed by `action studio \. --port N` and optionally `--no-open`, with no other arguments/);
   assert.match(text, /Copy only the decimal port/);
   assert.match(text, /never invent a port/i);
-  assert.match(text, /Without a reservation, unsent drafts do not survive a Studio restart\./);
+  assert.match(text, /Without a reservation, Studio uses the same port for the course each time, so unsent drafts survive a restart\./);
   assert.ok(section.includes('~/.praxity/bin/praxity identity init .\n~/.praxity/bin/praxity studio . --review --port N --no-open'), 'review launch uses the reserved port after identity init');
   assert.ok(section.includes('~/.praxity/bin/praxity identity init .\n~/.praxity/bin/praxity studio . --review --no-open'), 'unreserved review launch omits the port after identity init');
 }
@@ -181,7 +181,7 @@ test('busy review reservation reports the collision and requires consent before 
   const section = skill.split('## Open for review\n')[1].split('\n## ')[0].replace(/\s+/g, ' ');
   assert.match(section, /reserved port is busy, report Studio's message/);
   assert.match(section, /Never stop another course's Studio/);
-  assert.match(section, /Ask before launching without `--port`, because unsent drafts will not carry over/);
+  assert.match(section, /Ask before launching without `--port`, because the address changes and unsent drafts stay at the old one/);
 });
 
 test('review launch obeys the same identity guard, including every generated adapter', () => {
@@ -202,7 +202,7 @@ test('review launch obeys the same identity guard, including every generated ada
     assert.match(section, /background process/);
     assert.match(section, /preview_open.*preview_navigate/s);
     assert.match(section, /open: true/);
-    assert.match(section.replace(/\s+/g, ' '), /If a Studio you did not start may be serving this folder, ask the person to save and stop it, or to confirm none is running/);
+    assert.match(section.replace(/\s+/g, ' '), /If a Studio you did not start may be serving this folder, ask the person to send any open comment and stop it, or to confirm none is running/);
     assert.match(section, /Never start a second one\./);
   }
 });
