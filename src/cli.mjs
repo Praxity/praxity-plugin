@@ -9,7 +9,6 @@ import { executeTool, probeProcess } from './tools.mjs';
 import { buildAdapters, installSkills, refreshSkills, uninstallSkills } from './skills.mjs';
 import { initCourse } from './init.mjs';
 import { t3ActionsRepairNote } from './t3-actions.mjs';
-import { updatePack } from './update.mjs';
 
 export function loadContext(root = fileURLToPath(new URL('..', import.meta.url))) {
   const pack = readManifest(join(root, 'pack.json'));
@@ -48,10 +47,6 @@ export async function runCli(args, context, dependencies = {}) {
     const studio = context.pack.tools.find(tool => tool.id === 'studio');
     print(JSON.stringify({ pack: context.pack.version, studioSha: studio?.sourceRevision ?? studio?.version.match(/-main\.([a-f0-9]{7,40})$/)?.[1] ?? null, runtimes: Object.fromEntries(Object.entries(context.pack.runtimes).map(([id, runtime]) => [id, runtime.version])), tools: context.pack.tools.map(tool => ({ id: tool.id, version: tool.version, installed: context.state.installed.includes(tool.id) })) }, null, 2));
     return 0;
-  }
-  if (command === 'update') {
-    if (rest.length) throw new Error('Usage: praxity update');
-    return updatePack(context, dependencies);
   }
   if (command === 'doctor') {
     if (rest.some(arg => arg !== '--json') || rest.length > 1) throw new Error('Usage: praxity doctor [--json]');
@@ -97,6 +92,7 @@ export async function runCli(args, context, dependencies = {}) {
     if (!selected.length) print('No installed tools have setup commands.');
     return code;
   }
+  if (command === 'update') throw new Error('praxity update is gone. Download the repository again and run `sh install.sh` from the new folder.');
   if (command === 'import') throw new Error("Import isn't included in this release.");
   const tool = context.pack.tools.find(tool => tool.id === (['check', 'trace', 'print'].includes(command) ? command : 'studio'));
   if (!tool) throw new Error('Studio is absent from the manifest');

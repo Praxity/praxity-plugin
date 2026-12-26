@@ -80,14 +80,6 @@ export function uninstallSkills(options) {
   return changeSkills({ ...options, remove: true });
 }
 
-export function findSkillsProject(cwd, home) {
-  const user = realpathSync(home);
-  for (let base = realpathSync(cwd); base !== user; base = dirname(base)) {
-    if (existsSync(join(base, '.praxity/toolkit-skills.json'))) return base;
-    if (dirname(base) === base) break;
-  }
-}
-
 function readState(base) {
   const record = contained(base, '.praxity/toolkit-skills.json');
   if (!existsSync(record)) return { owner: 'praxity-toolkit', hosts: [], skills: {} };

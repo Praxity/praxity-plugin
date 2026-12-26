@@ -5,7 +5,7 @@ description: Install, update or repair Rubato, the pack that provides the `praxi
 
 # Install and maintain Rubato
 
-Rubato installs per user under `~/.praxity/`. Its launcher is `~/.praxity/bin/praxity`; call it by that path when `praxity` is not on PATH. `init`, `setup`, `doctor`, `skills`, `update`, `rollback` and `version` are Rubato's own commands; Rubato's `init` adds T3 actions and shadows Studio's. `praxity check`, `trace` and `print` go to those tools. Studio commands, such as `inspect`, `edit`, `export`, `identity`, `studio` and `comments`, goes to Studio. Tools run locally; the host and model provider control what leaves the machine.
+Rubato installs per user under `~/.praxity/`. Its launcher is `~/.praxity/bin/praxity`; call it by that path when `praxity` is not on PATH. `init`, `setup`, `doctor`, `skills`, `rollback` and `version` are Rubato's own commands; Rubato's `init` adds T3 actions and shadows Studio's. `praxity check`, `trace` and `print` go to those tools. Studio commands, such as `inspect`, `edit`, `export`, `identity`, `studio` and `comments`, goes to Studio. Tools run locally; the host and model provider control what leaves the machine.
 
 ## Install or recover
 
@@ -21,7 +21,7 @@ Rubato supports macOS on Apple Silicon and Intel. Work from the reviewed Rubato 
 Recovery commands, after resolving the reported cause:
 
 - Retry: `sh /absolute/path/to/rubato/install.sh`. Verified downloads are reused.
-- Update to the latest release: `~/.praxity/bin/praxity update`.
+- Update: `sh /absolute/path/to/rubato/install.sh` from a newer reviewed checkout, then `~/.praxity/bin/praxity skills refresh --scope project` in each course with project skills.
 - Revert an update: `~/.praxity/bin/praxity rollback`.
 - Remove Rubato: `sh /absolute/path/to/rubato/install.sh uninstall`.
 
@@ -29,7 +29,7 @@ Ask the person to save their text and close Studio before an update, rollback or
 
 ## Unknown command or flag
 
-The installed pack is older than the skill you are following. Run `~/.praxity/bin/praxity version` and show the person the pack and tool versions. Ask them to update, with `praxity update` or the install command they use for internal builds. Don't work around the missing command.
+The installed pack is older than the skill you are following. Run `~/.praxity/bin/praxity version` and show the person the pack and tool versions. Ask them to update Rubato as described above. Don't work around the missing command.
 
 ## Add T3 course actions
 

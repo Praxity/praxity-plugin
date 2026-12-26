@@ -24,60 +24,14 @@ without a pack manifest or installer bootstrap: Studio downloads from
 `v0.1.1-tools.experimental.20261024.1`.
 The remaining tool archives come from Rubato `v0.1.1`.
 These candidate pins support installation from a reviewed checkout. The checked-in
-pack version is ahead of Rubato `v0.1.1`, whose published manifest and stable update
-channel remain unchanged.
+pack is newer than `v0.1.1`, the last packaged release.
 The installer supports Apple Silicon and Intel macOS and chooses native arm64
 runtimes when launched through Rosetta. Studio has an archive for each
 architecture. Check, Trace and Print share portable archives across both.
 Other unpublished platform entries in `pack.json` are placeholders.
-Before publishing, run `npm run validate:release`. It refuses unpublished tools
-on every platform in `platforms`; regular validation still permits staged packs.
+`npm run validate:release` refuses unpublished tools on every platform in
+`platforms`; regular validation permits placeholders.
 CI installs on GitHub-hosted `macos-15` and `macos-15-intel` runners.
-
-New Studio packs use `scripts/publish-studio-pack.mjs`. Its default is a dry run:
-
-```sh
-node scripts/publish-studio-pack.mjs --version 0.1.2 --studio-sha <full-tested-sha> --expect-arm64-sha256 <build-job-digest> --expect-x64-sha256 <build-job-digest> --archives <verified-candidate-folder> --output <new-output-folder> --dry-run
-```
-
-The producer workflow admits a green main branch SHA, builds both native Mac archives,
-runs the package and browser checks, then tests the packages on hosted ARM64 and
-Intel Macs. The publisher independently verifies checksums, the exact payload
-inventory, manifest-owned installer paths and skill, legal files, upstream notices
-and the tested Studio SHA. Expected archive digests come from the build job's
-outputs. Downloads identify the candidate release by its numeric ID. A replaced
-archive fails even when its accompanying checksum and inventory agree.
-The new manifest records that SHA in the Studio tool's `sourceRevision` field.
-Only generated CLI artifacts and the public Rubato installer are released.
-The build inventory owns all payload names, including split JavaScript chunks.
-The private-path scan covers Praxity-built files and `inventory.json`. Its only
-upstream exemptions are `typst/`, `node_modules/`, `licenses/` and
-`export-assets/image-codecs/`, and each exempt file must have `third-party`
-provenance in the verified inventory. Upstream binaries, wasm and documentation
-may embed their authors' build paths. Their file hashes remain verified; the
-inventory records dependency versions, licences and notices.
-
-The output contains `pack.json`, `rubato-<version>.tar.gz` and `SHA256SUMS`.
-The bootstrap archive contains a `rubato/` directory with the installer and the
-same manifest. Release assets also include both Studio archives. Other tool pins
-stay on their original releases; new manifests use the current Rubato repository
-URL. Existing manifests and releases stay unchanged.
-
-Both modes check that the requested version exceeds Latest and every published
-stable release. Dry runs read these release prerequisites without creating a release.
-`--publish` creates a fresh draft, uploads this allowlist, downloads and rehashes
-the uploaded assets, then publishes last. The publisher reads back the live release
-to require immutability and the exact asset digests. A readback mismatch fails
-loudly after activation and requires publisher inspection.
-It requires a token with Contents write and Administration read on this repository
-and refuses an existing release or tag. Enable
-[GitHub release immutability](https://docs.github.com/en/rest/repos/repos#check-if-immutable-releases-are-enabled-for-a-repository)
-first; the publisher checks it before writing. An upload failure leaves an inactive
-draft. Inspect it and choose a new version for the next attempt.
-
-The official release channel is a trust decision in Rubato's publisher and GitHub
-account controls. `SHA256SUMS` detects damaged downloads; a checksum delivered by
-the same release is not an independent signature.
 
 Praxity's tools execute locally. The chosen host and model provider control
 telemetry and what they transmit. An editor capability URL can enter the host's
@@ -148,58 +102,25 @@ integrity against that trusted manifest.
 `setup [tool]` delegates to each installed tool's setup with its consent prompts.
 For example, `praxity setup check browser` forwards `setup browser` to Check.
 It never adds `--yes`. Studio subcommands and their arguments reach Studio
-unchanged. Rubato reserves `setup`, `doctor`, `version`, `update`, `rollback`,
+unchanged. Rubato reserves `setup`, `doctor`, `version`, `rollback`,
 `skills`, `init`, `check`, `trace` and `print`.
 `praxity import` exits with "Import isn't included in this release."
 
 ## Update
 
-```sh
-~/.praxity/bin/praxity update
-```
-
 Save or copy unsaved text in every Studio tab, close the tabs, then stop the
-Studio action in T3 or press Ctrl+C in its terminal. Update refuses while a Studio process from an
-installed Rubato pack is running, because it cannot know whether a browser
-holds unsaved text. It sends no signals to Studio or other processes.
-The next Studio launch uses the new pack. A running process is never updated
-in place.
+Studio action in T3 or press Ctrl+C in its terminal. The installer does not check
+for a running Studio. Download this repository again and run `sh install.sh` from
+the new folder, as described under [Install](#install). A failed download or
+checksum leaves the old pack active, and the previous pack remains available to
+`praxity rollback`. The next Studio launch uses the new pack.
 
-The command follows the official stable channel configured in
-`src/update.mjs`, the latest immutable published non-prerelease at `Praxity/rubato`.
-It accepts no alternate channel, manifest URL or digest flags. It downloads
-`pack.json`, `rubato-<version>.tar.gz` and `SHA256SUMS` from that release,
-checks both downloads against the checksum list, checks that the manifest
-matches the release tag and bootstrap, then validates against that verified
-release's own schema and runs its installer. New manifest fields need not be
-known to the installed pack. The GitHub JSON Accept header is sent only to
-the metadata API; asset downloads use the server's default representation.
-Local fixtures check these headers. The tests include no recorded or live
-GitHub asset response.
-The installer verifies runtime and tool archives and activates the pack with
-its atomic version switch. The previous pack
-remains available to `praxity rollback`. Downloads or checksum failures leave
-the old pack active. A doctor failure after activation restores the previous
-activation and exits nonzero. A failed first activation removes its active
-pointer and launcher. The failed pack stays owned for inspection or retry.
+Installation refreshes owned user skills. In each course with project skills, run
+`praxity skills refresh --scope project`. Start a new host session if it needs to
+discover changed skills. Packs installed earlier may still have
+`praxity update`, which now stops with an error. Use the steps above instead.
 
-Using this command trusts GitHub's HTTPS delivery and the people with release
-access to `Praxity/rubato` to supply executable bootstrap code and its manifest.
-A checksum from the same release checks integrity. It is not an independent
-signature and does not protect against a compromised release account.
-Manual installation of arbitrary manifests keeps the reviewed digest rules
-described under Install.
-
-Installation refreshes owned user skills. Update also runs the same skill
-refresh command at project scope in the nearest parent directory with a
-Rubato skills ownership record, including the current directory. The home
-directory remains user scope. No ownership record means no project skills
-are added. Refresh backs up locally edited Rubato skill folders before replacing
-them and preserves skills with other names. A failed refresh names the command to retry.
-A pack can be active even when a skill refresh fails.
-Start a new host session if it needs to discover changed skills.
-
-`praxity version`, also available as `praxity --version`, reports the active pack and `studioSha`. New releases record
+`praxity version`, also available as `praxity --version`, reports the active pack and `studioSha`. The manifest records
 the full tested Studio commit in the Studio tool's optional `sourceRevision` field.
 Older packs report the abbreviated SHA in a `-main.<sha>` Studio version, or
 `null` when the manifest does not identify one.
@@ -217,7 +138,7 @@ ask your agent how to proceed. The actions never rederive identity automatically
 T3 opens the Open in Studio preview when the action starts, even if initialization
 fails; the terminal shows why it stopped.
 These actions require a Rubato pack with the `action` command. If an older pack
-reports an expected-command error, run `praxity update`. After a deliberate
+reports an expected-command error, [update Rubato](#update). After a deliberate
 rollback, rerun that pack's `praxity init` to restore its compatible actions and
 reimport them in T3.
 Other keys and scripts stay intact, including commands you customised.
@@ -465,7 +386,7 @@ state. Rubato records Check's explicit refusal line from setup run through
 This per-user state survives updates, rollback and uninstall. It cannot see a refusal from Check run on its own.
 A component that works counts as ok, even if you refused it earlier.
 
-## Release contract
+## Pack contract
 
 `schemas/pack.schema.json` owns artifact formats. A published archive needs an
 official URL, SHA-256, format and root stripping count. Its entry and notices
@@ -473,21 +394,11 @@ paths are relative to the extracted root. The manifest selects Node-script or
 executable launchers. Tar archives must not escape their artifact root.
 Keep licences, Required Notices, dependencies and inventories in the payload.
 
-The stable update channel requires three release assets: `pack.json`,
-`rubato-<version>.tar.gz` and `SHA256SUMS`. The gzip tarball has an enclosing
-`rubato/` directory containing the reviewed `install.sh`, `package.json`, `src/`,
-`scripts/`, `schemas/`, `skills/`, `fixtures/` and the exact released `pack.json`.
-It contains regular files and directories only. The checksum list has one
-`<64 lowercase hex digits>  <filename>` line for each of the manifest and
-bootstrap, with no duplicate entries for either. Publish all assets together
-before marking the release latest; update refuses incomplete releases.
-
 The published `v0.1.1` release contains the earlier darwin-arm64 tool archives and
 Studio's darwin-x64 archive. The checked-in `pack.json` replaces its Check and
 Trace pins with commit-qualified portable CLI archives hosted on Rubato's
 asset-only experimental prereleases, recording each full source revision and
 archive SHA-256. These are byte-for-byte copies of the owning tools' prereleases.
-The asset-only release does not update the stable channel or publish a pack.
 Check, Trace and Print reuse the same archives for Intel macOS.
 Print's asset name retains `darwin-arm64` for compatibility; its payload
 inventory declares it portable. Other platform entries stay

@@ -36,6 +36,11 @@ test('version, doctor JSON and rollback dispatch have stable boundaries', async 
   const output = [];
   await runCli(['version'], context, { print: value => output.push(value) });
   assert.equal(JSON.parse(output.pop()).pack, '0.1.0');
+  const studio = context.pack.tools.find(tool => tool.id === 'studio');
+  delete studio.sourceRevision;
+  studio.version = '0.3.0-main.e1930acb';
+  await runCli(['version'], context, { print: value => output.push(value) });
+  assert.equal(JSON.parse(output.pop()).studioSha, 'e1930acb');
   const result = { schemaVersion: 2, packVersion: '0.1.0', items: [], exitCode: 1 };
   assert.equal(await runCli(['doctor', '--json'], context, { doctor: () => result, print: value => output.push(value) }), 1);
   assert.deepEqual(JSON.parse(output.pop()), result);
@@ -101,4 +106,8 @@ for (const legacy of [false, true]) test(`Import CLI is unavailable with legacy 
   assert.equal(result.status, 1);
   assert.equal(result.stdout, '');
   assert.equal(result.stderr, "Import isn't included in this release.\n");
+});
+
+test('praxity update says how to update instead of starting Studio', async () => {
+  await assert.rejects(runCli(['update'], {}, { execute: () => assert.fail('started a tool') }), /run `sh install\.sh`/);
 });
